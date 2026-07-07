@@ -1,0 +1,49 @@
+<div class="page-card">
+    <div class="card-header">
+        <h2><i class="fas fa-chart-pie"></i> 分类管理首页</h2>
+        <a href="/category/list" style="color:#555;text-decoration:none;">
+            <i class="fas fa-arrow-left"></i> 返回分类列表
+        </a>
+    </div>
+
+    <h3 style="margin:20px 0;color:#333;">分类统计</h3>
+
+    <!-- 统计卡片 -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:16px;margin-bottom:30px;">
+        <div style="background:#f8f9fc;border-radius:12px;padding:20px;text-align:center;border:1px solid #e8e8e8;">
+            <div style="font-size:28px;font-weight:700;color:#1a73e8;" th:text="${totalCategories}">0</div>
+            <div style="color:#888;font-size:14px;">全部分类</div>
+        </div>
+        <div style="background:#f8f9fc;border-radius:12px;padding:20px;text-align:center;border:1px solid #e8e8e8;">
+            <div style="font-size:28px;font-weight:700;color:#34a853;" th:text="${#aggregates.sum(catlist.![productCount])}">0</div>
+            <div style="color:#888;font-size:14px;">商品总数</div>
+        </div>
+        <div style="background:#f8f9fc;border-radius:12px;padding:20px;text-align:center;border:1px solid #e8e8e8;">
+            <div style="font-size:28px;font-weight:700;color:#f9ab00;" th:text="${#aggregates.max(catlist.![productCount])}">0</div>
+            <div style="color:#888;font-size:14px;">最多商品分类</div>
+        </div>
+    </div>
+
+    <!-- 分类列表 -->
+    <h3 style="margin:20px 0;color:#333;">分类一览</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>分类名称</th>
+                <th>分类描述</th>
+                <th>商品数量</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${catlist}">
+                <td th:text="${item.id}"></td>
+                <td th:text="${item.name}"></td>
+                <td th:text="${item.descp}"></td>
+                <td th:text="${item.productCount}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
